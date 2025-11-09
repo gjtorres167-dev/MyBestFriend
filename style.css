@@ -1,29 +1,31 @@
-/* ---------------------------
-   ATHENA DEVIKA — Style Sheet
-   Cozy earthy tones & soft layout
------------------------------ */
+/* -----------------------------------------
+   Athena Devika - Moody & Fun-Spirited Style
+   Deep greens, amber highlights, playful motion
+------------------------------------------ */
 
 :root {
-  --bg: #f9f6f3;
-  --card: #ffffff;
-  --muted: #5f5f5f;
-  --accent: #8b2b1f;   /* Deep red (Athena’s coat) */
-  --accent-2: #3d5a40; /* Forest green for contrast */
-  --radius: 14px;
-  --maxw: 980px;
-  --drop: 0 8px 24px rgba(0, 0, 0, 0.08);
-  font-family: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bg: #1b1f1d;            /* dark forest background */
+  --card: #232825;           /* moody olive card base */
+  --text: #f8f8f5;
+  --muted: #aaa;
+  --accent: #b35c2e;         /* warm amber-red for energy */
+  --accent-light: #d78a4f;
+  --highlight: #608c6a;      /* olive-green highlight */
+  --radius: 18px;
+  --drop: 0 8px 28px rgba(0, 0, 0, 0.35);
+  font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
 }
 
-/* ----- Global Layout ----- */
+/* ----- Page base ----- */
 html, body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(180deg, var(--bg), #f1ede9);
-  color: #222;
+  background: var(--bg);
+  color: var(--text);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
 body {
@@ -32,17 +34,21 @@ body {
   padding: 2rem;
 }
 
-/* Wrapper */
+/* ----- Main wrapper ----- */
 .wrap {
   width: 100%;
-  max-width: var(--maxw);
+  max-width: 980px;
   background: var(--card);
-  border-radius: 18px;
+  border-radius: var(--radius);
   box-shadow: var(--drop);
-  overflow: hidden;
   display: grid;
-  grid-template-columns: 360px 1fr;
-  align-items: stretch;
+  grid-template-columns: 350px 1fr;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.wrap:hover {
+  transform: scale(1.005);
 }
 
 @media (max-width: 900px) {
@@ -51,10 +57,10 @@ body {
   }
 }
 
-/* ----- Left Profile Column ----- */
+/* ----- Left profile ----- */
 .profile {
-  background: linear-gradient(180deg, rgba(139,43,31,0.07), rgba(61,90,64,0.05));
-  padding: 28px;
+  background: linear-gradient(180deg, rgba(96,140,106,0.15), rgba(35,40,37,0.8));
+  padding: 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -67,178 +73,75 @@ body {
   height: 220px;
   border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(180deg, #fff7f5, #fefbf8);
+  background: radial-gradient(circle at 30% 30%, #b35c2e, #3c2a21);
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
   transition: transform 0.3s ease;
 }
 
 .svg-portrait:hover {
-  transform: scale(1.03);
+  transform: scale(1.05) rotate(-2deg);
 }
 
-/* Ears perk-up animation toggle */
+/* Ears "alert" animation */
 .ear {
   transform-origin: center bottom;
   transition: transform 0.3s ease;
 }
-
-.alert .ear-left {
-  transform: rotate(-12deg) translateY(-6px);
-}
-.alert .ear-right {
-  transform: rotate(12deg) translateY(-6px);
-}
+.alert .ear-left { transform: rotate(-14deg) translateY(-6px); }
+.alert .ear-right { transform: rotate(14deg) translateY(-6px); }
 
 h1 {
-  font-size: 1.8rem;
   margin: 0;
-  color: var(--accent);
+  font-size: 1.8rem;
+  color: var(--accent-light);
   letter-spacing: -0.02em;
 }
 
 .subtitle {
-  color: var(--muted);
   font-size: 1rem;
+  color: var(--muted);
 }
 
-.badge {
-  background: rgba(139,43,31,0.08);
-  padding: 6px 12px;
+/* small badges */
+.meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge, .pill {
+  font-size: 0.85rem;
   border-radius: 999px;
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 0.88rem;
+  padding: 6px 10px;
+  background: rgba(179,92,46,0.15);
+  color: var(--accent-light);
+  border: 1px solid rgba(179,92,46,0.25);
 }
 
 .pill {
-  background: #fff;
-  border: 1px solid #eee;
-  padding: 6px 10px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--highlight);
+  background: rgba(96,140,106,0.15);
+  border: 1px solid rgba(96,140,106,0.25);
 }
 
-/* ----- Right Content Column ----- */
+/* ----- Right content ----- */
 .content {
   padding: 32px;
-  background-color: #fff;
+  background: linear-gradient(180deg, #232825 0%, #1e211f 100%);
 }
 
 .section {
-  margin-bottom: 1.5rem;
-  background: linear-gradient(180deg, #ffffff, #fdfbf9);
+  margin-bottom: 1.8rem;
+  background: rgba(255,255,255,0.04);
   border-radius: var(--radius);
-  padding: 20px 24px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+  padding: 22px 26px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease;
 }
 
-.section h2 {
-  color: var(--accent-2);
-  margin-top: 0;
-  font-size: 1.2rem;
-}
-
-.section p {
-  color: var(--muted);
-}
-
-/* Timeline chips */
-.timeline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.chip {
-  background: #fff;
-  border: 1px solid #eee;
-  padding: 8px 12px;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* ----- Gallery Section ----- */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-
-@media (max-width: 600px) {
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.photo {
-  background: #fafafa;
-  border: 1px solid #eee;
-  border-radius: 10px;
-  height: 100px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #999;
-  font-size: 0.9rem;
-  font-style: italic;
-}
-
-/* ----- Buttons ----- */
-.btn {
-  background: var(--accent);
-  color: white;
-  padding: 10px 16px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  box-shadow: 0 6px 16px rgba(139,43,31,0.12);
-  transition: background 0.2s ease;
-}
-
-.btn:hover {
-  background: #a33a2b;
-}
-
-.btn.secondary {
-  background: transparent;
-  border: 1px solid rgba(139,43,31,0.25);
-  color: var(--accent);
-}
-
-.btn.secondary:hover {
-  background: rgba(139,43,31,0.05);
-}
-
-/* ----- Footer ----- */
-footer {
-  text-align: left;
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 20px;
-}
-
-footer strong {
-  color: var(--accent);
-}
-
-/* ----- Utility & Print ----- */
-.muted { color: var(--muted); }
-
-@media print {
-  body {
-    background: #fff;
-  }
-  .wrap {
-    box-shadow: none;
-  }
-  .btn {
-    display: none;
-  }
-}
+.section:hover {
+  background: rgba(255,
